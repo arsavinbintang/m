@@ -1,1 +1,145 @@
-cek
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Sandriana ^^</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fce4ec; /* Warna pink pastel yang menenangkan */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden;
+            color: #4a4a4a;
+        }
+        .container {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+        h1 {
+            color: #f06292;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+            min-height: 80px; /* Supaya layout tidak hancur saat tombol membesar */
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+            font-weight: bold;
+        }
+        #btn-janji {
+            background-color: #f06292;
+            color: white;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.4);
+        }
+        #btn-janji:hover {
+            background-color: #e91e63;
+        }
+        #btn-tidak {
+            background-color: #e0e0e0;
+            color: #757575;
+        }
+        #success-message {
+            display: none;
+        }
+        .heart {
+            color: #f06292;
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tampilan Pertama -->
+    <div class="container" id="main-container">
+        <h1>Hai Sandriana ^^</h1>
+        <p>Tolong diingat ya, <strong>masih ada yang peduli sama kamu</strong>. Jangan ngerasa sendirian.</p>
+        <p>You can tell me if you want to share your story. Lebih baik menangis daripada menyakiti diri sendiri (jangan nyopot kuku lagi ya!) :p</p>
+        <p>So... can you promise me to stop hurting yourself?</p>
+        
+        <div class="btn-group">
+            <button id="btn-janji" onclick="janjiDitekan()">Janji</button>
+            <button id="btn-tidak" onmouseover="kabur()" onclick="kabur()">Tidak Janji</button>
+        </div>
+    </div>
+
+    <!-- Tampilan Setelah Klik Janji -->
+    <div class="container" id="success-message">
+        <div class="heart">❤️</div>
+        <h2>Thank You! ^^</h2>
+        <p>i dont wanna you hurt yourself :)</p>
+    </div>
+
+    <script>
+        let scaleSize = 1;
+        const btnTidak = document.getElementById('btn-tidak');
+        const btnJanji = document.getElementById('btn-janji');
+
+        function kabur() {
+            // Mengubah posisi tombol tidak janji menjadi fixed agar bisa ke seluruh layar
+            btnTidak.style.position = 'fixed';
+            
+            // Menghitung batas layar agar tombol tidak keluar batas
+            const maxX = window.innerWidth - btnTidak.offsetWidth;
+            const maxY = window.innerHeight - btnTidak.offsetHeight;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Pindahkan tombol ke posisi acak
+            btnTidak.style.left = randomX + 'px';
+            btnTidak.style.top = randomY + 'px';
+
+            // Membesarkan tombol janji setiap kali tombol tidak janji disentuh
+            scaleSize += 0.3;
+            btnJanji.style.transform = `scale(${scaleSize})`;
+        }
+
+        function janjiDitekan() {
+            // Menyembunyikan pesan utama dan memunculkan pesan terakhir
+            document.getElementById('main-container').style.display = 'none';
+            document.getElementById('success-message').style.display = 'block';
+            
+            // Sembunyikan tombol 'tidak' yang mungkin sedang melayang di layar
+            btnTidak.style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
